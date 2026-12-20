@@ -4,7 +4,9 @@
 
 ## 快速开始
 
-保留目录结构，双击 [index.html](index.html) 即可在支持 WebGL 的浏览器中离线使用，无需安装或构建。推送到 GitHub 后，也可在 Settings → Pages 选择从 `main` 分支的 `/(root)` 发布。
+保留目录结构，双击 [index.html](index.html) 即可在支持 WebGL 的浏览器中离线使用，无需安装或构建。
+
+在线发布：首次在 Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。之后每次推送到 `main` 都会自动运行 [发布工作流](.github/workflows/deploy-pages.yml)，将站点部署到 [GitHub Pages](https://aldslvda.github.io/MM-Lite/)。也可在 Actions 中选择该工作流，点击 **Run workflow** 手动发布。
 
 点击「中段」停在 90°，依次切换正常稳定、低协同和冠状面加内旋三种模式，观察切面变化。切换到后背视角可查看冈下肌和小圆肌；拖动滑块可单独调节肌肉协同程度和姿态。
 
