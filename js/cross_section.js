@@ -1,0 +1,14 @@
+((S)=>{S.CrossSectionView=class{
+ constructor(canvas){this.canvas=canvas}
+ render(s,o,t,color){let c=this.canvas,d=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d);if(!w||!h)return;if(c.width!==w||c.height!==h){c.width=w;c.height=h}let x=c.getContext('2d');x.setTransform(w/380,0,0,h/235,0,0);x.clearRect(0,0,380,235);x.lineCap='round';x.lineJoin='round';x.font='12px system-ui, Microsoft YaHei';
+ const text=(v,a,b,col='#deebff')=>{x.fillStyle=col;x.fillText(v,a,b)},path=(p,f,c,width=1)=>{let q=new Path2D(p);if(f){x.fillStyle=f;x.fill(q)}if(c){x.strokeStyle=c;x.lineWidth=width;x.stroke(q)}},line=(p,c,w)=>path(p,null,c,w),arrow=(p,a,b,r,c)=>{line(p,c,2.6);x.save();x.translate(a,b);x.rotate(r);path('M0 0L-9 -4L-9 4Z',c);x.restore()};
+ let gap=s.subacromialSpaceMm,y=136-s.superiorMigrationMm*3,top=y-49,roof=top-gap*3,hot=gap<4,blue='#54deed',gold='#ffca62',ivory='#f6dfb6',g=x.createRadialGradient(181,y-20,3,202,y,66);g.addColorStop(0,'#fff2d5');g.addColorStop(1,'#aa8669');
+ path('M-5 120 Q78 137 139 96 Q123 135 141 174 Q54 151 -5 194Z','#b99f80',ivory,2);line('M140 96 Q120 132 142 174','#9aebef',6);text('关节盂',15,103);line('M62 99 L94 99 L128 117','#94abbd');
+ x.save();x.translate(192,y);x.rotate(-s.ghElevationDeg*Math.PI/180);path('M-36 17 Q-19 42 -14 145 L27 145 Q15 59 42 23Z','#c2a17e',ivory,2);let bump=11+Math.min(6,s.tubercleEncroachMm*2)+Math.max(0,12-s.externalRotDeg)*.045;x.beginPath();x.arc(43,15,bump,0,7);x.fillStyle='#d8b78e';x.fill();x.restore();x.beginPath();x.arc(192,y,49,0,7);x.fillStyle=g;x.fill();x.strokeStyle=ivory;x.lineWidth=2;x.stroke();text('肱骨头',174,y+5,'#413631');
+ path(`M0 62 Q109 ${roof-29} 212 ${roof-18} Q245 ${roof-15} 237 ${roof} Q161 ${roof-4} 0 81Z`,'#cfb390',hot?'#ff596c':ivory,2);text('肩峰',104,22);line(`M132 19L146 19L157 ${roof-16}`,'#9fb6ca');
+ if(o.tendon){let tc=hot?'#ff4562':'#42b6fa';line(`M0 89 Q110 ${roof+4} 196 ${roof+gap*1.96} Q234 ${top+5} 245 ${y-17}`,tc,Math.min(10,gap*1.52));line(`M144 ${roof+gap*.63} Q187 ${roof+gap*.54} 226 ${roof+gap*.7}`,hot?'#ff91a2':'#a0f4ff',Math.min(5,gap*.8));text('冈上肌腱',12,43,tc);line('M42 47L48 82',tc)}
+ line(`M242 ${roof}H268 M248 ${top}H268 M263 ${roof}V${top}`,color,1.6);text(gap.toFixed(1)+' mm',275,(top+roof)/2+4,color);text('肩峰下间隙',275,(top+roof)/2-13);
+ if(o.roll){arrow(`M216 ${y+26} Q246 ${y-4} 209 ${y-31}`,209,y-31,-2.58,gold);text('上滚',244,y+15,gold);let end=y-21+57*s.glideNorm;x.globalAlpha=.32+.68*s.glideNorm;arrow(`M145 ${y-29}V${end}`,145,end,1.57,blue);text('下滑',96,184,blue);x.globalAlpha=1}
+ if(o.vectors){let a=182-s.deltoidShear*.71;arrow(`M322 190V${a}`,322,a,-1.57,'#ff9454');text('三角肌上拉',290,211,'#ff9454');let f=s.cuffDepression*.58;arrow(`M184 ${y+17}l${-f-8} ${f*.69+5}`,176-f,y+22+f*.69,2.55,blue);text('三肌向内下合力',38,218,blue)}if(hot){x.globalAlpha=.8+.2*Math.sin(t*.008);text('软组织受压示意',265,20,color);x.globalAlpha=1}
+ }
+};})(window.ShoulderSim);
